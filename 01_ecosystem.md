@@ -22,24 +22,41 @@ import: https://raw.githubusercontent.com/LiaTemplates/mermaid_template/0.1.4/RE
 
 ```mermaid @mermaid
 flowchart LR
- subgraph subGraph2["NFDI Disciplines"]
-        NFDI_Interest_Groups["NFDI_Interest_Groups"]
-        NFDI_Consortia["NFDI_Consortia"]
+ subgraph subGraphConsortia["NFDI Consortia"]
+        NFDI_Consortia1["BERD"]
+        NFDI_Consortia2["Microbiota"]
+        NFDI_Consortia3["NFDI4Health"]
+        NFDI_Consortia4["Biodiversity4NFDI"]
+        NFDI_Consortia5["NFDI4Memory"]
+        NFDI_Consortia6["NFDI4Objects"]
+        NFDI_Consortia7["NFDI4Culture"]
+        NFDI_Consortia8["NFDI4Chem"]
+        NFDI_Consortia9["FAIRAgro"]
   end
- subgraph subGraph0["NFDI Sections"]
-        n3["Working groups"]
+ subgraph subGraphEduTrain["NFDI Section EduTrain"]
+        eduTrain1["Working group 1"]
+        eduTrain2["Working group 2"]
+        eduTrain3["Working group 3"]
+        eduTrain4["Working group 4"]
+        eduTrain5["Working group 5"]
+        eduTrain8["Working group 8"]
   end
- subgraph subGraph4["NFDI Base"]
-        NFDI_Base["Basic Services"]
+ subgraph subGraphBase["NFDI Base"]
+        NFDI_BaseService1(["TS4NFDI"])
+        NFDI_BaseService2(["Jupyter4NFDI"])
         NFDI_BaseService(["RDMTraining4NFDI"])
   end
- subgraph subGraph3["NFDI Community"]
+ subgraph subGraph3["NFDI Ecosystem"]
     direction TB
-        subGraph2
-        subGraph0
-        subGraph4
+        subGraphConsortia
+        subGraphEduTrain
+        subGraphBase
+        NFDI_Interest_Groups["NFDI_Interest_Group"]
   end
-    NFDI_Base --> NFDI_BaseService
-    NFDI_Consortia --> NFDI_Interest_Groups & subGraph0
-    NFDI_BaseService --> n3
+    NFDI_Consortia2 --> NFDI_Interest_Groups
+    NFDI_Consortia4 --> NFDI_Interest_Groups
+    NFDI_BaseService --> eduTrain1 & eduTrain2 & eduTrain3
+    subGraphConsortia --> subGraphEduTrain
+    eduTrain5 --> NFDI_BaseService
+    NFDI_Consortia3 --> NFDI_Interest_Groups
 ```
